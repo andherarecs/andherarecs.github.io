@@ -9,55 +9,63 @@
 <meta property="og:description" content="Ky William, SUE // Zu Dir EP. Hear it early.">
 <meta property="og:image" content="https://listen.andherarecs.com/postcard/thumb.jpg">
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
 <meta name="theme-color" content="#fded22">
 <link rel="icon" href="eye.svg">
 <style>
 *{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%;background:#fded22}
+html{color-scheme:only light;-webkit-text-size-adjust:100%;background:#fded22}
 body{background:#fded22;color:#000;font:500 14px/1.3 "Neue Haas Grotesk Display Pro","Helvetica Neue",Inter,Arial,sans-serif;max-width:480px;margin:0 auto;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid #000;outline-offset:3px}
 .up{text-transform:uppercase}
 
+/* the whole form fits one screen: the logo takes whatever height is left.
+   With the keyboard open the page scrolls as normal, so every field stays reachable */
+.form,.done{min-height:100vh;min-height:100svh}
+.form{display:flex;flex-direction:column}
 /* the front of the card: the logo running off the edges */
-.front{overflow:hidden}
-.front img{display:block;width:109%;margin:-19% 0 0 -4.5%}
+.front{flex:1 1 0;min-height:72px;position:relative;overflow:hidden}
+.front img{position:absolute;left:-4.5%;bottom:0;width:109%;height:128%;object-fit:contain;object-position:50% 100%}
 
 /* the note, then lines to fill in */
-.note{font-size:20px;line-height:1.22;letter-spacing:-.01em;text-transform:uppercase;padding:26px 24px 0}
-form{padding:22px 24px 0}
+.note{font-size:clamp(13px,5vw - 2.4px,20px);line-height:1.2;letter-spacing:-.01em;text-transform:uppercase;padding:clamp(10px,2svh,22px) 24px 0}
+form{padding:clamp(2px,1svh,14px) 24px 0}
 .row{display:flex;gap:18px}
-label{display:block;position:relative;flex:1;min-width:0;padding-top:16px}
+label{display:block;position:relative;flex:1;min-width:0;padding-top:clamp(8px,1.6svh,16px)}
 label span{display:block;text-transform:uppercase;font-size:12px}
-input{width:100%;height:44px;border:0;border-bottom:1.5px solid #000;border-radius:0;background:none;font:inherit;font-size:20px;letter-spacing:-.01em;color:#000;padding:0;outline:0;-webkit-appearance:none;appearance:none}
+input{width:100%;height:clamp(30px,5svh,44px);scroll-margin:48px 0 96px;border:0;border-bottom:1.5px solid #000;border-radius:0;background:none;font:inherit;font-size:18px;letter-spacing:-.01em;color:#000;padding:0;outline:0;-webkit-appearance:none;appearance:none}
 input:focus{border-bottom-width:4px}
+input:focus-visible{outline:0}
 input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #fded22 inset;-webkit-text-fill-color:#000}
-.st{flex:0 0 58px}.zip{flex:0 0 96px}
+.st{flex:0 0 58px}.zip{flex:0 0 84px}.apt{flex:0 0 84px}
 .st input{text-transform:uppercase}
-.opt{display:flex;gap:14px;align-items:center;padding:22px 0 0;cursor:pointer}
-.opt span{font-size:14px;line-height:1.25;order:1}
-.opt input{flex:none;width:24px;height:24px;border:1.5px solid #000;cursor:pointer}
+.opt{display:flex;gap:10px;align-items:center;padding:clamp(10px,1.9svh,20px) 0 0;cursor:pointer}
+.opt span{font-size:12px;letter-spacing:-.01em;line-height:1.25;order:1}
+.opt input{flex:none;width:22px;height:22px;border:1.5px solid #000;cursor:pointer}
 .opt input:focus{border-width:1.5px}
 .opt input:focus-visible{outline:2px solid #000;outline-offset:3px}
 .opt input:checked{background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fded22' stroke-width='3'/%3E%3C/svg%3E") center/100%}
 .hp{position:absolute;left:-9999px}
-.msg{min-height:20px;padding-top:12px;font-size:14px}
-button,.band{display:flex;width:100%;justify-content:space-between;align-items:center;height:64px;padding:0 24px;border:0;border-radius:0;background:#000;color:#fded22;font:inherit;font-size:16px;text-transform:uppercase;cursor:pointer}
-button{margin:10px -24px 0;width:calc(100% + 48px)}
+/* the small print; a mistake shows in the same place, so nothing moves */
+.small{min-height:3.2em;display:flex;align-items:center;font-size:12px;line-height:1.35;margin:clamp(4px,1svh,12px) 0}
+.msg{font-size:14px}
+.msg:empty,.msg:not(:empty)+span{display:none}
+button,.band{display:flex;width:100%;justify-content:space-between;align-items:center;height:clamp(50px,8svh,64px);padding:0 24px;border:0;border-radius:0;background:#000;color:#fded22;font:inherit;font-size:16px;text-transform:uppercase;cursor:pointer}
+button{margin:0 -24px;width:calc(100% + 48px)}
 button:disabled{cursor:wait}
 button i,.band i{border-left:12px solid;border-top:7px solid transparent;border-bottom:7px solid transparent}
-.small{padding:16px 24px 0;font-size:12px;line-height:1.4}
-footer{padding:44px 24px 40px;display:flex;justify-content:space-between;align-items:flex-end;font-size:12px}
-footer img{width:56px;display:block}
 
 /* after it is sent: the Zu Dir cover, its own eye looks around */
 .done{display:none}
-.sent .form{display:none}.sent .done{display:block}
-.cover{position:relative;display:block;aspect-ratio:1}
+.sent .form{display:none}.sent .done{display:flex;flex-direction:column}
+.cover{position:relative;display:block;aspect-ratio:1;width:min(100%,100svh - 210px);margin:0 auto}
 .cover img{width:100%;display:block}
+@media(max-width:479px){.cover{box-shadow:-60px 0 #242122,60px 0 #242122}}
 #eye{position:absolute;left:20%;top:19.835%;width:60%;aspect-ratio:600/450;background:url(../hi/img/zudir-eye.webp) 0 0/500% 100%}
-.done .note{padding-bottom:26px}
-.play{display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 24px;font-size:16px;text-transform:uppercase;border-bottom:1.5px solid #000}
+.done .note{padding-bottom:clamp(10px,2svh,22px)}
+.play{display:flex;justify-content:space-between;align-items:center;height:clamp(50px,8svh,64px);padding:0 24px;font-size:16px;text-transform:uppercase;border-bottom:1.5px solid #000}
 </style>
 </head>
 <body>
@@ -67,20 +75,21 @@ footer img{width:56px;display:block}
   <p class="note">If you want to listen early, let me know and I'll mail it out to you.</p>
   <form id="f" novalidate>
     <label><span>Name</span><input name="name" autocomplete="name" autocapitalize="words" maxlength="60" required></label>
-    <label><span>Street</span><input name="street" autocomplete="address-line1" autocapitalize="words" maxlength="80" required></label>
-    <label><span>Apt (if you have one)</span><input name="apt" autocomplete="address-line2" maxlength="30"></label>
+    <div class="row">
+      <label><span>Street</span><input name="street" autocomplete="address-line1" autocapitalize="words" maxlength="80" required></label>
+      <label class="apt"><span>Apt</span><input name="apt" autocomplete="address-line2" maxlength="30"></label>
+    </div>
     <div class="row">
       <label><span>City</span><input name="city" autocomplete="address-level2" autocapitalize="words" maxlength="40" required></label>
       <label class="st"><span>State</span><input name="state" autocomplete="address-level1" autocapitalize="characters" maxlength="20" required></label>
       <label class="zip"><span>Zip</span><input name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" required></label>
     </div>
-    <label><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" maxlength="100" required></label>
+    <label><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" enterkeyhint="send" maxlength="100" required></label>
     <label class="opt"><input type="checkbox" name="optin" value="yes"><span>Stay in the know with Ky William and Andhera</span></label>
     <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
-    <p class="msg" id="msg" role="alert"></p>
+    <div class="small"><p class="msg" id="msg" role="alert"></p><span>First 100 people, US only. Your address is only used to mail this card.</span></div>
     <button id="btn"><span>Mail it to me</span><i></i></button>
   </form>
-  <p class="small">First 100 people, US only. Your address is only used to mail this card.</p>
 </section>
 <section class="done" aria-live="polite">
   <a class="cover" href="https://too.fm/qe0omdk" aria-label="Pre-save Zu Dir"><img src="../hi/img/zudir.jpg" alt="Ky William, SUE // Zu Dir EP"><span id="eye"></span></a>
@@ -89,7 +98,6 @@ footer img{width:56px;display:block}
   <a class="play" href="https://arcade.andherarecs.com"><span>Play Snowday</span><span>The Zu Dir game</span></a>
 </section>
 </main>
-<footer><span class="up">Ky William, SUE<br>Zu Dir EP<br>January 15</span><img src="eye.svg" alt=""></footer>
 <script>
 const ENDPOINT='https://script.google.com/macros/s/AKfycbysFrvtBrdeIWxLwzJ_RD6_WfWnuSmnh9L6__Wk_HNNFY1QheZqbRA9gMQ2Nyq86rp5UQ/exec';
 const S='AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR'.split(' ');
