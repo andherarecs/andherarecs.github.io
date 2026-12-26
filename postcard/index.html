@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get the postcard // Andhera Records</title>
+<meta name="description" content="Ky William, SUE // Zu Dir EP. Hear it early.">
+<meta property="og:title" content="Get the postcard // Andhera Records">
+<meta property="og:description" content="Ky William, SUE // Zu Dir EP. Hear it early.">
+<meta property="og:image" content="https://listen.andherarecs.com/postcard/og.jpg">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fded22">
+<link rel="icon" href="eye.svg">
+<style>
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;background:#fded22}
+body{background:#fded22;color:#000;font:500 14px/1.3 "Neue Haas Grotesk Display Pro","Helvetica Neue",Inter,Arial,sans-serif;max-width:480px;margin:0 auto;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #000;outline-offset:3px}
+.up{text-transform:uppercase}
+
+/* the front of the card: the logo running off the edges */
+.front{overflow:hidden}
+.front img{display:block;width:109%;margin:-19% 0 0 -4.5%}
+
+/* the note, then lines to fill in */
+.note{font-size:20px;line-height:1.22;letter-spacing:-.01em;text-transform:uppercase;padding:26px 24px 0}
+form{padding:22px 24px 0}
+.row{display:flex;gap:18px}
+label{display:block;position:relative;flex:1;min-width:0;padding-top:16px}
+label span{display:block;text-transform:uppercase;font-size:12px}
+input{width:100%;height:44px;border:0;border-bottom:1.5px solid #000;border-radius:0;background:none;font:inherit;font-size:20px;letter-spacing:-.01em;color:#000;padding:0;outline:0;-webkit-appearance:none;appearance:none}
+input:focus{border-bottom-width:4px}
+input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #fded22 inset;-webkit-text-fill-color:#000}
+.st{flex:0 0 58px}.zip{flex:0 0 96px}
+.st input{text-transform:uppercase}
+.hp{position:absolute;left:-9999px}
+.msg{min-height:20px;padding-top:12px;font-size:14px}
+button,.band{display:flex;width:100%;justify-content:space-between;align-items:center;height:64px;padding:0 24px;border:0;border-radius:0;background:#000;color:#fded22;font:inherit;font-size:16px;text-transform:uppercase;cursor:pointer}
+button{margin:10px -24px 0;width:calc(100% + 48px)}
+button:disabled{cursor:wait}
+button i,.band i{border-left:12px solid;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.small{padding:16px 24px 0;font-size:12px;line-height:1.4}
+footer{padding:44px 24px 40px;display:flex;justify-content:space-between;align-items:flex-end;font-size:12px}
+footer img{width:56px;display:block}
+
+/* after it is sent: the Zu Dir cover, its own eye looks around */
+.done{display:none}
+.sent .form{display:none}.sent .done{display:block}
+.cover{position:relative;display:block;aspect-ratio:1}
+.cover img{width:100%;display:block}
+#eye{position:absolute;left:20%;top:19.835%;width:60%;aspect-ratio:600/450;background:url(../hi/img/zudir-eye.webp) 0 0/500% 100%}
+.done .note{padding-bottom:26px}
+.play{display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 24px;font-size:16px;text-transform:uppercase;border-bottom:1.5px solid #000}
+</style>
+</head>
+<body>
+<main>
+<section class="form">
+  <div class="front"><img src="logo.svg" alt="Andhera"></div>
+  <p class="note">If you want to listen early, let me know and I'll mail it out to you.</p>
+  <form id="f" novalidate>
+    <label><span>Name</span><input name="name" autocomplete="name" autocapitalize="words" maxlength="60" required></label>
+    <label><span>Street</span><input name="street" autocomplete="address-line1" autocapitalize="words" maxlength="80" required></label>
+    <label><span>Apt (if you have one)</span><input name="apt" autocomplete="address-line2" maxlength="30"></label>
+    <div class="row">
+      <label><span>City</span><input name="city" autocomplete="address-level2" autocapitalize="words" maxlength="40" required></label>
+      <label class="st"><span>State</span><input name="state" autocomplete="address-level1" autocapitalize="characters" maxlength="20" required></label>
+      <label class="zip"><span>Zip</span><input name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" required></label>
+    </div>
+    <label><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" maxlength="100" required></label>
+    <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="msg" id="msg" role="alert"></p>
+    <button id="btn"><span>Mail it to me</span><i></i></button>
+  </form>
+  <p class="small">First 100 people, US only. Your address is only used to mail this card.</p>
+</section>
+<section class="done" aria-live="polite">
+  <a class="cover" href="https://too.fm/qe0omdk" aria-label="Pre-save Zu Dir"><img src="../hi/img/zudir.jpg" alt="Ky William, SUE // Zu Dir EP"><span id="eye"></span></a>
+  <p class="note" id="thanks">Got it. Keep an eye on your mailbox.</p>
+  <a class="band" href="https://too.fm/qe0omdk"><span>Pre-save Zu Dir</span><span>January 15</span></a>
+  <a class="play" href="https://arcade.andherarecs.com"><span>Play Snowday</span><span>The Zu Dir game</span></a>
+</section>
+</main>
+<footer><span class="up">Ky William, SUE<br>Zu Dir EP<br>January 15</span><img src="eye.svg" alt=""></footer>
+<script>
+const ENDPOINT='https://script.google.com/macros/s/AKfycbysFrvtBrdeIWxLwzJ_RD6_WfWnuSmnh9L6__Wk_HNNFY1QheZqbRA9gMQ2Nyq86rp5UQ/exec';
+const S='AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR'.split(' ');
+const N='alabama alaska arizona arkansas california colorado connecticut delaware,district of columbia,florida georgia hawaii idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada,new hampshire,new jersey,new mexico,new york,north carolina,north dakota,ohio oklahoma oregon pennsylvania,rhode island,south carolina,south dakota,tennessee texas utah vermont virginia washington,west virginia,wisconsin wyoming,puerto rico'.split(',').flatMap(x=>/^(district|new|north|south|west|rhode|puerto) /.test(x)?[x]:x.split(' '));
+const f=document.getElementById('f'),btn=document.getElementById('btn'),msg=document.getElementById('msg'),v=n=>f[n].value.trim();
+/* phones fill in the full state name; turn it into two letters */
+const st=()=>{const s=v('state'),i=N.indexOf(s.toLowerCase());return i>-1?S[i]:s.toUpperCase()};
+f.state.addEventListener('change',()=>{f.state.value=st()});
+const bad=(n,t)=>{msg.textContent=t;f[n].focus();return false};
+const ok=()=>!v('name')?bad('name','Add your name.'):!v('street')?bad('street','Add your street address.'):!v('city')?bad('city','Add your city.'):!S.includes(st())?bad('state','Use a US state, like NY.'):!/^\d{5}(-?\d{4})?$/.test(v('zip'))?bad('zip','Check your zip code.'):!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v('email'))?bad('email','Check your email.'):true;
+f.addEventListener('input',()=>{msg.textContent=''});
+f.addEventListener('submit',async e=>{
+  e.preventDefault();msg.textContent='';f.state.value=st();if(!ok())return;
+  btn.disabled=true;btn.firstElementChild.textContent='Sending';
+  let r='error';
+  try{r=(await(await fetch(ENDPOINT,{method:'POST',body:new URLSearchParams(new FormData(f))})).json()).result}catch(x){}
+  if(r==='ok'||r==='already'){if(r==='already')document.getElementById('thanks').textContent='You already asked for one. Keep an eye on your mailbox.';document.body.classList.add('sent');scrollTo(0,0);look();return}
+  btn.disabled=false;btn.firstElementChild.textContent='Mail it to me';
+  msg.textContent=r==='full'?'All 100 cards are gone. Zu Dir is out January 15.':'That did not go through. Try again.';
+});
+/* same looking around as the postcard page */
+function look(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const eye=document.getElementById('eye'),loop=[[0,1700],[1,1000],[0,220],[2,1100],[0,1500],[3,1700],[0,900],[4,700],[2,800]];let i=0;(function step(){const[n,d]=loop[i];eye.style.backgroundPosition=n*25+'% 0';i=(i+1)%loop.length;setTimeout(step,d)})()}
+</script>
+</body>
+</html>

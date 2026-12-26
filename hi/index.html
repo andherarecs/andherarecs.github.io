@@ -8,6 +8,7 @@
 <meta property="og:title" content="Ky William, SUE // Zu Dir EP">
 <meta property="og:description" content="Out January 15 on Andhera Records">
 <meta property="og:image" content="https://listen.andherarecs.com/hi/img/zudir.jpg">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#242122">
 <link rel="icon" href="img/andhera-eye-black.svg">
 <style>
@@ -29,6 +30,14 @@ a{color:inherit;text-decoration:none}
 .b i{border-left:12px solid;border-top:7px solid transparent;border-bottom:7px solid transparent}
 .b.play{color:var(--yellow);height:60px}
 
+/* the two songs: press to play, the band fills as it goes */
+.hear{background:var(--yellow);color:#000}
+.hear h2{font:inherit;padding:18px 24px 6px}
+.hear button.b{width:100%;border:0;border-radius:0;font:inherit;font-size:16px;text-transform:uppercase;cursor:pointer;background:linear-gradient(#fff,#fff) 0 0/var(--p,0%) 100% no-repeat var(--yellow)}
+.hear button+button{border-top:1px solid #0005}
+.hear em{font-style:normal;margin:0 16px 0 auto}
+.hear .go i{border:0;width:12px;height:14px;background:linear-gradient(90deg,#000 4px,#0000 4px 8px,#000 8px)}
+
 .game{margin-top:0}
 .game video,.game img{display:block;width:100%;aspect-ratio:780/840;object-fit:cover}
 
@@ -48,9 +57,13 @@ footer img{width:62px;margin:30px auto 0;display:block}
 <body>
 <main>
 <a class="cover" href="https://too.fm/qe0omdk" aria-label="Pre-save Zu Dir"><img src="img/zudir.jpg" alt="Ky William, SUE // Zu Dir EP"><span id="eye"></span></a>
-<!-- Hear it early goes back here, as the yellow band, once there is a private listening link:
-<a class="b on" href="LINK">Hear it early<i></i></a> -->
-<a class="b on" href="https://too.fm/qe0omdk">Pre-save<span>January 15</span></a>
+<section class="hear">
+  <h2>Hear it early</h2>
+  <button class="b on" data-src="img/zd-early.mp3" data-t="Zu Dir"><span>Zu Dir</span><em></em><i></i></button>
+  <button class="b on" data-src="img/sos-early.mp3" data-t="Sound Of Silence"><span>Sound Of Silence</span><em></em><i></i></button>
+</section>
+<audio id="au" preload="none"></audio>
+<a class="b play" href="https://too.fm/qe0omdk">Pre-save Zu Dir<span>January 15</span></a>
 <section class="game">
   <a href="https://arcade.andherarecs.com"><video src="img/snowday.mp4" poster="img/snowday-poster.jpg" autoplay muted loop playsinline aria-label="SNOWDAY trailer"></video></a>
   <a class="b play" href="https://arcade.andherarecs.com">Play Snowday<i></i></a>
@@ -77,6 +90,20 @@ const show=n=>{eye.style.backgroundPosition=n*25+'% 0'};
 const total=loop.reduce((a,b)=>a+b[1],0);
 window.eyeAt=t=>{t%=total;for(const[n,d]of loop){if(t<d)return show(n);t-=d}};
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash.includes('film')){let i=0;(function step(){const[n,d]=loop[i];show(n);i=(i+1)%loop.length;setTimeout(step,d)})()}
+
+/* the songs play on the page itself, one after the other */
+const au=document.getElementById('au'),tr=[...document.querySelectorAll('.hear button')];let cur=null;
+const mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const show2=()=>tr.forEach(b=>{const go=b===cur&&!au.paused;b.classList.toggle('go',go);b.setAttribute('aria-label',(go?'Pause ':'Play ')+b.dataset.t)});
+const clear=b=>{b.style.setProperty('--p','0%');b.children[1].textContent=''};
+const play=b=>{if(b!==cur){if(cur)clear(cur);cur=b;au.src=b.dataset.src;
+  if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:b.dataset.t+' (Radio Edit)',artist:'Ky William, SUE',artwork:[{src:'img/zudir.jpg'}]})}
+  au.play().catch(e=>{if(e.name!=='AbortError')b.children[1].textContent='Tap again'})};
+tr.forEach(b=>b.addEventListener('click',()=>b===cur&&!au.paused?au.pause():play(b)));
+['play','pause'].forEach(e=>au.addEventListener(e,show2));
+au.addEventListener('timeupdate',()=>{if(!cur||!au.duration)return;cur.style.setProperty('--p',au.currentTime/au.duration*100+'%');cur.children[1].textContent=mm(au.currentTime)});
+au.addEventListener('ended',()=>{const n=tr[tr.indexOf(cur)+1];if(n)return play(n);clear(cur);cur=null;show2()});
+show2();
 </script>
 </body>
 </html>
