@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ky William, SUE // Zu Dir EP</title>
+<meta name="description" content="Out January 15 on Andhera Records">
+<meta property="og:title" content="Ky William, SUE // Zu Dir EP">
+<meta property="og:description" content="Out January 15 on Andhera Records">
+<meta property="og:image" content="https://listen.andherarecs.com/hi/img/zudir.jpg">
+<meta name="theme-color" content="#242122">
+<link rel="icon" href="img/andhera-eye-black.svg">
+<style>
+:root{--yellow:#fded22}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;background:#242122}
+body{background:#242122 url(img/grain.jpg) 0 0/320px;color:#fff;font:500 14px/1.3 "Neue Haas Grotesk Display Pro","Helvetica Neue",Inter,Arial,sans-serif;text-transform:uppercase;max-width:480px;margin:0 auto}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* the cover: its own eye looks around */
+.cover{position:relative;display:block;aspect-ratio:1000/790;overflow:hidden}
+.cover img{position:absolute;left:0;width:100%;top:-20.3%;-webkit-mask:linear-gradient(#0000 16%,#000 24%);mask:linear-gradient(#0000 16%,#000 24%)}
+#eye{position:absolute;left:20%;top:3.8%;width:60%;aspect-ratio:600/450;background:url(img/zudir-eye.webp) 0 0/500% 100%}
+
+/* no boxes: one yellow band edge to edge, everything else is just words */
+.b{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 24px;font-size:16px;letter-spacing:-.005em}
+.b.on{background:var(--yellow);color:#000}
+.b i{border-left:12px solid;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.b.play{color:var(--yellow);height:60px}
+
+.game{margin-top:0}
+.game video,.game img{display:block;width:100%;aspect-ratio:780/840;object-fit:cover}
+
+/* stay in touch: the small white text slide */
+.touch{padding:76px 24px 0;text-align:center}
+.touch h2{font:inherit;line-height:1.32}
+.touch img{display:block;width:44px;margin:14px auto 44px}
+.touch ul{list-style:none;padding:0;text-align:left}
+.touch li a{display:flex;justify-content:space-between;padding:19px 0 18px;border-top:1px solid #fff5;font-size:16px}
+.touch li:last-child a{border-bottom:1px solid #fff5}
+footer{padding:44px 24px 48px;text-align:center;font-size:12px}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center}
+footer nav a{padding:12px 9px}
+footer img{width:62px;margin:30px auto 0;display:block}
+</style>
+</head>
+<body>
+<main>
+<a class="cover" href="https://too.fm/qe0omdk" aria-label="Pre-save Zu Dir"><img src="img/zudir.jpg" alt="Ky William, SUE // Zu Dir EP"><span id="eye"></span></a>
+<!-- Hear it early goes back here, as the yellow band, once there is a private listening link:
+<a class="b on" href="LINK">Hear it early<i></i></a> -->
+<a class="b on" href="https://too.fm/qe0omdk">Pre-save<span>January 15</span></a>
+<section class="game">
+  <a href="https://arcade.andherarecs.com"><video src="img/snowday.mp4" poster="img/snowday-poster.jpg" autoplay muted loop playsinline aria-label="SNOWDAY trailer"></video></a>
+  <a class="b play" href="https://arcade.andherarecs.com">Play Snowday<i></i></a>
+</section>
+<section class="touch">
+  <h2>Stay in touch with us<br>in 2027 and beyond</h2>
+  <img src="img/andhera-eye-white.svg" alt="">
+  <ul>
+    <li><a href="https://laylo.com/kywilliam">Get texts from Ky</a></li>
+    <li><a href="https://instagram.com/andherarecs">Instagram</a></li>
+    <li><a href="https://www.andherarecs.com/shop/category/all">Shop apparel</a></li>
+  </ul>
+</section>
+</main>
+<footer>
+  <nav><a href="https://tiktok.com/@andherarecs">TikTok</a><a href="https://youtube.com/@andherarecs">YouTube</a><a href="https://soundcloud.com/andherarecords">SoundCloud</a><a href="https://beatport.com/label/andhera-records/83111">Beatport</a><a href="mailto:info@andherarecs.com">Email</a></nav>
+  <img src="img/andhera-logo-yellow.svg" alt="Andhera Records">
+</footer>
+<script>
+/* The cover's eye looks around: 5 drawings swapped like stop motion. 0 the real cover, 1 left, 2 right, 3 down, 4 up */
+const eye=document.getElementById('eye');
+const loop=[[0,1700],[1,1000],[0,220],[2,1100],[0,1500],[3,1700],[0,900],[4,700],[2,800]];
+const show=n=>{eye.style.backgroundPosition=n*25+'% 0'};
+const total=loop.reduce((a,b)=>a+b[1],0);
+window.eyeAt=t=>{t%=total;for(const[n,d]of loop){if(t<d)return show(n);t-=d}};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash.includes('film')){let i=0;(function step(){const[n,d]=loop[i];show(n);i=(i+1)%loop.length;setTimeout(step,d)})()}
+</script>
+</body>
+</html>
