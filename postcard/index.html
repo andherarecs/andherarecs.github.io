@@ -94,6 +94,37 @@ button i{border-left-width:20px;border-top-width:12px;border-bottom-width:12px}
 .done .note{margin:0;padding:0 4vw 4svh;align-self:end}
 .band,.play{height:var(--bar);padding:0 4vw;font-size:clamp(16px,1.4vw,26px)}
 }
+
+/* the sleek look: small logo, thin type and lines, slim button */
+body{font-weight:400}
+.front{min-height:90px}
+.front img{left:24px;right:auto;bottom:auto;top:24px;width:auto;height:min(calc(100% - 34px),190px);object-fit:contain;object-position:0 0}
+.note{font-size:15px;line-height:1.35;letter-spacing:0;text-transform:none;max-width:290px}
+form{padding-top:6px}
+form label:not(.opt) span{font-size:13px;text-transform:none;letter-spacing:0;bottom:8px}
+form label:not(.opt):focus-within span,form label:not(.opt) input:not(:placeholder-shown)+span,form label:not(.opt) input:-webkit-autofill+span{transform:translateY(-20px) scale(.8)}
+input{border-bottom-width:1px;font-size:16px;letter-spacing:0}
+input:focus{border-bottom-width:2px}
+.opt input{width:15px;height:15px;border-width:1px;border-radius:0}
+.opt span,.small{font-size:11px;text-transform:none;letter-spacing:0}
+.small{min-height:30px;letter-spacing:-.015em}
+button{margin:4px 0 24px;width:100%;height:44px;padding:0 16px;font-size:14px;text-transform:none}
+button i{border:0;width:34px;height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 9'%3E%3Cpath d='M0 4.5h33M29 .5l4 4-4 4' fill='none' stroke='%23fded22'/%3E%3C/svg%3E")}
+@media(min-width:900px) and (min-aspect-ratio:7/5){
+.front{inset:0}
+.front img{left:4vw;top:auto;bottom:4vw;width:auto;height:min(46svh,30vw)}
+.note,form{margin-left:auto;margin-right:4vw;width:clamp(300px,25vw,440px);padding-right:0}
+.note{max-width:none;font-size:clamp(15px,1.1vw,20px);padding-top:4vw}
+form{position:absolute;right:0;bottom:4vw;padding:0}
+label{padding-top:clamp(18px,4.2svh,40px)}
+form label:not(.opt) span{font-size:clamp(13px,.95vw,16px)}
+input{font-size:16px}
+.opt span,.small{font-size:12px}
+button{position:static;width:100%;margin:8px 0 0;height:clamp(44px,3vw,56px);padding:0 18px;font-size:clamp(14px,1vw,18px)}
+.st{flex-basis:58px}.zip,.apt{flex-basis:84px}
+}
+.done .note{max-width:none}
+.band,.play{height:48px;font-size:14px;text-transform:none;border-bottom-width:1px}
 </style>
 </head>
 <body>
@@ -113,9 +144,9 @@ button i{border-left-width:20px;border-top-width:12px;border-bottom-width:12px}
       <label class="zip"><input placeholder=" " name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" required><span>Zip</span></label>
     </div>
     <label><input placeholder=" " name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" enterkeyhint="send" maxlength="100" required><span>Email</span></label>
-    <label class="opt"><input type="checkbox" name="optin" value="yes"><span>Stay in the know with Ky William and Andhera</span></label>
+    <label class="opt"><input type="checkbox" name="optin" value="yes" checked><span>Stay in the know with Ky William and Andhera</span></label>
     <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
-    <div class="small"><p class="msg" id="msg" role="alert"></p><span>First 100 people, US only. Your address is only used to mail this card.</span></div>
+    <div class="small"><p class="msg" id="msg" role="alert"></p><span>First 100 people, US only. Your home address is only used to mail this card.</span></div>
     <button id="btn"><span>Mail it to me</span><i></i></button>
   </form>
 </section>
