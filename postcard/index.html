@@ -127,7 +127,7 @@ button{height:clamp(44px,2.9vw,72px);margin:6px 0 0;padding:0 18px;font-size:cla
   <div class="front"><img src="logo.svg" alt="Andhera"></div>
   <div class="head">
   <p class="note us">If you want to listen early, let me know and I'll mail it out to you.<br><a class="sw" href="#digital">Not in the US? Get the digital one</a></p>
-  <p class="note intl">The postcard only mails in the US, so I'll send you a digital one after New Year's.<br><a class="sw" href="#">In the US? Get it in the mail</a></p>
+  <p class="note intl">The postcard only mails in the US, so I'll send you a digital one after New Year's.<br><a class="sw" href="#us">In the US? Get it in the mail</a></p>
   </div>
   <form id="f" novalidate>
     <label><input placeholder=" " name="name" autocomplete="name" autocapitalize="words" maxlength="60" required><span>Name</span></label>
@@ -165,8 +165,12 @@ const st=()=>{const s=v('state'),i=N.indexOf(s.toLowerCase());return i>-1?S[i]:s
 f.state.addEventListener('change',()=>{f.state.value=st()});
 const bad=(n,t)=>{msg.textContent=t;f[n].focus();return false};
 const root=document.documentElement,dig=()=>root.classList.contains('dig'),lab=()=>dig()?'Send me the digital one':'Mail it to me';
-/* #digital opens the version for people outside the US */
-const pick=()=>{root.classList.toggle('dig',location.hash==='#digital');msg.textContent='';btn.firstElementChild.textContent=lab()};
+/* people outside the US get the digital version by themselves, from the time zone on their own device
+   (nothing is sent anywhere); #digital and #us, the two links, always win; if unsure, the US one shows */
+let zone='';try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(x){}
+const US=/^(US\/|America\/(New_York|Detroit|Louisville|Kentucky\/|Indiana(polis|\/)|Fort_Wayne|Knox_IN|Chicago|Menominee|North_Dakota\/|Denver|Boise|Shiprock|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Atka|Puerto_Rico|St_Thomas|Virgin)|Pacific\/(Honolulu|Johnston|Guam|Saipan|Pago_Pago|Samoa|Midway))/;
+const away=/^(Africa|America|Antarctica|Arctic|Asia|Atlantic|Australia|Canada|Mexico|Brazil|Chile|Europe|Indian|Pacific)\//.test(zone)&&!US.test(zone);
+const pick=()=>{const h=location.hash;root.classList.toggle('dig',h==='#digital'||h!=='#us'&&away);msg.textContent='';btn.firstElementChild.textContent=lab()};
 addEventListener('hashchange',pick);pick();
 const mail=()=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v('email'))?true:bad('email','Check your email.');
 const ok=()=>!v('name')?bad('name','Add your name.'):dig()?(!v('country')?bad('country','Add your country.'):mail()):!v('street')?bad('street','Add your street address.'):!v('city')?bad('city','Add your city.'):!S.includes(st())?bad('state','Use a US state, like NY.'):!/^\d{5}(-?\d{4})?$/.test(v('zip'))?bad('zip','Check your zip code.'):mail();
