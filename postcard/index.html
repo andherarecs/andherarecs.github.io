@@ -90,7 +90,7 @@ button i{border:0;width:34px;height:9px;background:url("data:image/svg+xml,%3Csv
 .done .note{max-width:none;width:auto}
 .band,.play{height:48px;font-size:14px;text-transform:none;border-bottom-width:1px}
 /* desktop: the logo and the form sit together in the middle as one piece */
-@media(min-width:900px) and (min-aspect-ratio:7/5){
+@media(min-width:760px) and (min-aspect-ratio:5/4){
 body{max-width:none}
 .form{display:grid;grid-template-columns:auto clamp(320px,25vw,620px);column-gap:clamp(56px,7vw,180px);place-content:center;overflow:hidden}
 .front{grid-row:1/3;position:static;min-height:0;align-self:center;overflow:visible}
@@ -118,7 +118,47 @@ button{height:clamp(44px,2.9vw,72px);margin:6px 0 0;padding:0 18px;font-size:cla
 .note.intl{max-width:330px;text-wrap:balance}
 #thanks{text-wrap:balance}
 @media(min-width:700px){.sw{font-size:clamp(12px,.8vw,19px)}}
-@media(min-width:900px) and (min-aspect-ratio:7/5){.head{align-self:end}.note.intl{max-width:none}}
+@media(min-width:760px) and (min-aspect-ratio:5/4){.head{align-self:end}.note.intl{max-width:none}}
+
+/* a mistake replaces the small print on both sides */
+.msg:not(:empty)~span{display:none}
+/* one piece in the middle of the screen: logo, words and form always sit together */
+.small span,.small .msg{text-wrap:balance}
+@media not all and (min-width:760px),not all and (min-aspect-ratio:5/4){
+.form{justify-content:center;padding:clamp(14px,3svh,24px) 0}
+.front{flex:none;min-height:0;overflow:visible;text-align:center}
+.front img{position:static;display:block;margin:0 auto;width:auto;height:clamp(64px,100svh - 470px,184px)}
+.note,.note.intl{max-width:none;text-align:center;text-wrap:balance;padding-top:clamp(12px,3.2svh,30px)}
+.done .note{text-align:left}
+button{margin-bottom:0}
+}
+/* tablets and tall windows: the same piece, a little bigger */
+@media (min-width:600px) and (min-height:800px) and (max-aspect-ratio:1249/1000){
+body{max-width:528px}
+.front img{height:clamp(184px,22svh,250px)}
+.note{font-size:17px}.sw{font-size:13px}
+label{padding-top:34px}input{height:36px;font-size:17px}
+form label:not(.opt) span{font-size:14px}
+.opt{padding-top:20px}.opt span,.small{font-size:12px}
+button,.band,.play{height:50px;font-size:15px}
+.sent .done{justify-content:center;padding:24px 0}
+.cover{width:calc(100% - 48px)}.done .note{padding-left:24px;padding-right:24px}
+.band,.play{margin:0 24px;padding:0 18px;width:auto}
+}
+/* a phone held sideways */
+@media (min-width:640px) and (max-height:480px) and (min-aspect-ratio:5/4){
+.form{display:grid;grid-template-columns:auto 340px;column-gap:clamp(36px,7vw,72px);place-content:center;padding:0}
+.front{grid-row:1/3;position:static;min-height:0;align-self:center;overflow:visible}
+.front img{position:static;display:block;width:auto;height:min(46svh,26vw)}
+.head{align-self:end}.note,.note.intl{max-width:none;padding:0;font-size:14px;line-height:1.25;text-align:left}
+.sw{padding:4px 0 0}form{padding:0}label{padding-top:15px}input{height:27px}
+form label:not(.opt) span{bottom:6px}
+form label:not(.opt):focus-within span,form label:not(.opt) input:not(:placeholder-shown)+span,form label:not(.opt) input:-webkit-autofill+span{transform:translateY(-17px) scale(.74)}
+.opt{padding-top:9px}.small{min-height:28px;margin:4px 0}button{height:38px;margin:2px 0 0}
+.sent .done{display:grid;grid-template-columns:auto 340px;grid-template-rows:1fr auto 1fr;column-gap:clamp(36px,7vw,72px);place-content:center}
+.done .cover{grid-row:1/4;width:min(62svh,32vw);margin:0;align-self:center;box-shadow:none}
+.done .note{align-self:end;padding:0 0 16px}.band,.play{height:44px;padding:0 16px}.play{align-self:start}
+}
 </style>
 </head>
 <body>
