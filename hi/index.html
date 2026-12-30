@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+/* phones get this page, computers and tablets go to COMPUTER. Add ?phone to see the phone page anywhere */
+var COMPUTER='old.html';
+if(Math.min(screen.width,screen.height)>=600&&!/[?&]phone/.test(location.search))location.replace(COMPUTER);
+</script>
 <title>Ky William, SUE // Zu Dir EP</title>
 <meta name="description" content="Out January 15 on Andhera Records">
 <meta property="og:title" content="Ky William, SUE // Zu Dir EP">
@@ -11,101 +16,206 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
-<meta name="theme-color" content="#242122">
+<meta name="theme-color" content="#fdee1f">
 <link rel="icon" href="img/andhera-eye-black.svg">
+<link rel="preload" as="font" type="font/woff2" href="new/mono.woff2" crossorigin>
 <style>
-:root{--yellow:#fded22}
-*{box-sizing:border-box;margin:0}
-html{color-scheme:only light;-webkit-text-size-adjust:100%;background:#242122}
-body{background:#242122 url(img/grain.jpg) 0 0/320px;color:#fff;font:500 14px/1.3 "Neue Haas Grotesk Display Pro","Helvetica Neue",Inter,Arial,sans-serif;text-transform:uppercase;max-width:480px;margin:0 auto}
+@font-face{font-family:Mono;src:url(new/mono.woff2);font-display:swap}
+:root{color-scheme:only light;--yellow:#fdee1f;--grey:#c6ccca;--coal:#252122;--up:inset 1.5px 1.5px 0 #fff,inset -1.5px -1.5px 0 #7d8481;--in:inset 1.5px 1.5px 0 #7d8481,inset -1.5px -1.5px 0 #fff;--m:400 14px/1 Mono,ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--yellow)}
+body{position:relative;display:flex;flex-direction:column;height:100vh;height:100svh;min-height:540px;max-width:520px;margin:0 auto;background:var(--yellow);color:#000;font:400 16px/1.1 "Neue Haas Grotesk Display Pro","Helvetica Neue","Inter Display",Arial,sans-serif;letter-spacing:-.02em;-webkit-tap-highlight-color:transparent}
+button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;cursor:pointer;text-align:left}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid #000;outline-offset:2px}
 
-/* the cover: its own eye looks around */
-.cover{position:relative;display:block;aspect-ratio:1000/790;overflow:hidden}
-.cover img{position:absolute;left:0;width:100%;top:-20.3%;-webkit-mask:linear-gradient(#0000 16%,#000 24%);mask:linear-gradient(#0000 16%,#000 24%)}
-#eye{position:absolute;left:20%;top:3.8%;width:60%;aspect-ratio:600/450;background:url(img/zudir-eye.webp) 0 0/500% 100%}
+/* the desktop */
+#desk{position:relative;flex:1;min-height:0;margin:8px 8px 0;padding:8px;display:flex;flex-direction:column;gap:10px;overflow:hidden;background:#7b78e6 url(new/wall.webp) center/cover}
+#bg{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+#bg.live{opacity:1}
+.win{position:relative;display:flex;flex-direction:column;padding:0 5px 5px;background:var(--grey);border:1px solid #000;box-shadow:var(--up),3px 3px 0 #0004}
+.bar{position:relative;flex:none;display:flex;align-items:center;gap:8px;height:33px;margin:3px 0;padding-left:5px;overflow:hidden;background:#171b18;color:var(--yellow);font:400 13.5px/1.5 Mono,ui-monospace,monospace;letter-spacing:0}
+.bar canvas{position:absolute;left:0;top:0;image-rendering:pixelated}
+.bar img,.bar span{position:relative;display:block}
+.bar img{width:16px;height:16px}
+.body{position:relative;flex:1;min-height:0;border:1px solid #000;overflow:hidden;background:var(--yellow)}
+.pill{display:inline-block;padding:10px 16px;border:1px solid #000;background:var(--grey);box-shadow:var(--up);font:400 13px/1 Mono,ui-monospace,monospace;letter-spacing:0;white-space:nowrap}
+.pill:active,#start:active,#start[aria-expanded=true]{box-shadow:var(--in)}
 
-/* no boxes: one yellow band edge to edge, everything else is just words */
-.b{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 24px;font-size:16px;letter-spacing:-.005em}
-.b.on{background:var(--yellow);color:#000}
-.b i{border-left:12px solid;border-top:7px solid transparent;border-bottom:7px solid transparent}
-.b.play{color:var(--yellow);height:60px}
+/* Zu Dir */
+#zudir{flex:none}
+.top{display:grid;grid-template-columns:50% 1fr;min-height:178px}
+.cover{position:relative;border-right:1px solid #000;background:var(--coal)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%}
+.words{align-self:center;padding:12px 8px 12px 14px}
+.words small{display:block;font-size:13px;opacity:.75}
+h1{margin-top:4px;font-size:25px;font-weight:400;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.words p{margin-top:4px;font-size:14px;line-height:1.3}
+.words .pill{margin-top:12px}
+.tr{position:relative;display:flex;align-items:center;height:44px;border-top:1px solid #0004}
+.top+.tr{border-color:#000}
+.tp{flex:1;display:flex;align-items:center;height:100%;padding-left:14px;font-size:16px;white-space:nowrap}
+.tp i{flex:none;width:21px;height:9px;background:#000;clip-path:polygon(1px 0,9px 4.5px,1px 9px)}
+.tp.live i{clip-path:polygon(1px 0,3.5px 0,3.5px 9px,1px 9px,1px 0,6px 0,8.5px 0,8.5px 9px,6px 9px,6px 0)}
+.time{padding-right:14px;font-size:12px;opacity:.7;font-variant-numeric:tabular-nums}
+.seek{position:absolute;z-index:1;left:0;right:0;bottom:-10px;width:100%;height:20px;margin:0;visibility:hidden;-webkit-appearance:none;appearance:none;border-radius:0;cursor:pointer;background:linear-gradient(#000,#000) left 8px/var(--at,0%) 3px no-repeat}
+.tr:last-child .seek{bottom:0;background-position:left 17px}
+.on .seek{visibility:visible}
+.seek::-webkit-slider-thumb{-webkit-appearance:none;width:5px;height:11px;background:#000;border-radius:0}
+.seek::-moz-range-thumb{width:5px;height:11px;background:#000;border:0;border-radius:0}
+.seek::-moz-range-track{background:none}
+.tr:last-child .seek::-webkit-slider-thumb{margin-top:9px}
 
-/* the two songs: press to play, the band fills as it goes */
-.hear{background:var(--yellow);color:#000}
-.hear h2{font:inherit;padding:18px 24px 6px}
-.hear button.b{width:100%;border:0;border-radius:0;font:inherit;font-size:16px;text-transform:uppercase;cursor:pointer;background:linear-gradient(#fff,#fff) 0 0/var(--p,0%) 100% no-repeat var(--yellow)}
-.hear button+button{border-top:1px solid #0005}
-.hear em{font-style:normal;margin:0 16px 0 auto}
-.hear .go i{border:0;width:12px;height:14px;background:linear-gradient(90deg,#000 4px,#0000 4px 8px,#000 8px)}
+/* Snowday */
+#snow{flex:1;min-height:0}
+#snow .body{background:#0b0b10}
+#snow a{position:absolute;inset:0}
+#snow video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+#snow video::-webkit-media-controls,#snow video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+#snow .pill{position:absolute;right:10px;bottom:10px;padding:11px 14px;background:var(--yellow);font-size:14px}
 
-.game{margin-top:0}
-.game video,.game img{display:block;width:100%;aspect-ratio:780/840;object-fit:cover}
+/* icons */
+#dock{position:relative;flex:none;display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;align-items:end;height:73px;padding-bottom:1px}
+.icon{display:flex;flex-direction:column;align-items:center;gap:3px;font:400 12px/1 Mono,ui-monospace,monospace;letter-spacing:0;color:#fff;text-shadow:1px 1px #000,1px 0 #000,0 1px #000,-1px 0 #000,0 -1px #000}
+.icon img{display:block;width:48px;height:48px;image-rendering:pixelated}
+.icon span{padding:3px 5px}
+.icon:active span{background:var(--yellow);color:#000;text-shadow:none}
+#eye{position:relative;width:84px;aspect-ratio:1739/1475;align-self:center}
+#eye img{position:absolute;inset:0;width:100%;height:100%;transition:transform .35s}
 
-/* stay in touch: the small white text slide */
-.touch{padding:76px 24px 0;text-align:center}
-.touch h2{font:inherit;line-height:1.32}
-.touch img{display:block;width:44px;margin:14px auto 44px}
-.touch ul{list-style:none;padding:0;text-align:left}
-.touch li a{display:flex;justify-content:space-between;padding:19px 0 18px;border-top:1px solid #fff5;font-size:16px}
-.touch li:last-child a{border-bottom:1px solid #fff5}
-footer{padding:44px 24px 48px;text-align:center;font-size:12px}
-footer nav{display:flex;flex-wrap:wrap;justify-content:center}
-footer nav a{padding:12px 9px}
-footer img{width:62px;margin:30px auto 0;display:block}
+/* bottom bar */
+#foot{flex:none;display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 8px}
+#start,#clock{display:flex;align-items:center;gap:9px;height:36px;padding:0 14px 0 11px;background:var(--grey);border:1px solid #000;box-shadow:var(--up);font:var(--m);letter-spacing:0;white-space:nowrap}
+#start img{display:block;height:17px}
+#clock{padding:0 12px;font-size:13.5px;box-shadow:var(--in)}
+#clock b{font-weight:400}
+#menu{position:absolute;z-index:9;left:8px;bottom:50px;width:268px;max-height:calc(100% - 60px);overflow:auto;padding:5px;background:var(--grey);border:1px solid #000;box-shadow:var(--up),3px 3px 0 #0004;font:var(--m);letter-spacing:0}
+#menu header{display:grid;place-items:center;height:74px;margin-bottom:5px;background:var(--yellow);border:1px solid #000}
+#menu header img{height:46px}
+#menu a{display:flex;align-items:center;gap:13px;min-height:44px;padding:0 9px}
+#menu a:active{background:#171b18;color:var(--yellow)}
+#menu a img{width:32px;height:32px;image-rendering:pixelated}
+#menu hr{margin:5px 4px;border:solid;border-width:1px 0;border-color:#0005 #0000 #fff9}
+#menu nav{display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:350px){h1{font-size:23px}.cover{min-height:0}.top{min-height:168px}#clock b{display:none}}
+@media(max-height:620px){.bar{height:28px;margin:2px 0}.top{min-height:138px}.words{padding-top:6px;padding-bottom:6px}h1{margin-top:2px;font-size:23px}.words p{margin-top:2px;line-height:1.2}.words .pill{margin-top:8px;padding:9px 14px}.tr{height:38px}#desk{gap:8px}#dock{height:67px}#snow .pill{bottom:8px;padding:10px 13px}}
+@media(prefers-reduced-motion:reduce){#eye img,#bg{transition:none}}
 </style>
 </head>
 <body>
-<main>
-<a class="cover" href="https://too.fm/qe0omdk" aria-label="Pre-save Zu Dir"><img src="img/zudir.jpg" alt="Ky William, SUE // Zu Dir EP"><span id="eye"></span></a>
-<section class="hear">
-  <h2>Hear it early</h2>
-  <button class="b on" data-src="img/zd-early.mp3" data-t="Zu Dir"><span>Zu Dir</span><em></em><i></i></button>
-  <button class="b on" data-src="img/sos-early.mp3" data-t="Sound Of Silence"><span>Sound Of Silence</span><em></em><i></i></button>
-</section>
-<audio id="au" preload="none"></audio>
-<a class="b play" href="https://too.fm/qe0omdk">Pre-save Zu Dir<span>January 15</span></a>
-<section class="game">
-  <a href="https://arcade.andherarecs.com"><video src="img/snowday.mp4" poster="img/snowday-poster.jpg" autoplay muted loop playsinline aria-label="SNOWDAY trailer"></video></a>
-  <a class="b play" href="https://arcade.andherarecs.com">Play Snowday<i></i></a>
-</section>
-<section class="touch">
-  <h2>Stay in touch with us<br>in 2027 and beyond</h2>
-  <img src="img/andhera-eye-white.svg" alt="">
-  <ul>
-    <li><a href="https://laylo.com/kywilliam">Get texts from Ky</a></li>
-    <li><a href="https://instagram.com/andherarecs">Instagram</a></li>
-    <li><a href="https://www.andherarecs.com/shop/category/all">Shop apparel</a></li>
-  </ul>
-</section>
+<main id="desk">
+  <div id="bg" aria-hidden="true"></div>
+  <section class="win" id="zudir" data-color="#d4545f">
+    <div class="bar"><canvas aria-hidden="true"></canvas><img src="new/zudir.webp" alt="" style="outline:1px solid #000"><span>File: zu-dir-ep.wav</span></div>
+    <div class="body">
+      <div class="top">
+        <div class="cover" role="img" aria-label="The Zu Dir eye, made of blocks"><canvas></canvas></div>
+        <div class="words"><small id="when">Hear it early</small><h1>Zu Dir EP</h1><p>Ky William, SUE<br><span id="day">January 15</span></p><a class="pill" id="save" href="https://too.fm/qe0omdk" target="_blank" rel="noopener">Pre-save</a></div>
+      </div>
+      <div class="tr"><button class="tp" data-src="img/zd-early.mp3" data-t="Zu Dir" data-len="4:00"><i></i>Zu Dir</button><input class="seek" type="range" min="0" max="1000" value="0" aria-label="Where you are in Zu Dir"><span class="time">4:00</span></div>
+      <div class="tr"><button class="tp" data-src="img/sos-early.mp3" data-t="Sound Of Silence" data-len="3:12"><i></i>Sound Of Silence</button><input class="seek" type="range" min="0" max="1000" value="0" aria-label="Where you are in Sound Of Silence"><span class="time">3:12</span></div>
+    </div>
+  </section>
+  <section class="win" id="snow" data-color="#fdee1f">
+    <div class="bar"><canvas aria-hidden="true"></canvas><img src="new/icon-arcade.png" alt="" style="image-rendering:pixelated"><span>File: snowday.exe</span></div>
+    <div class="body"><a href="https://arcade.andherarecs.com" target="_blank" rel="noopener" aria-label="Play Snowday"><video poster="img/snowday-poster.jpg" muted loop playsinline preload="none"></video><span class="pill">Play Snowday</span></a></div>
+  </section>
+  <nav id="dock">
+    <a class="icon" href="https://laylo.com/kywilliam" target="_blank" rel="noopener"><img src="new/icon-texts.png" alt=""><span>Texts</span></a>
+    <a class="icon" href="https://www.instagram.com/kywilliam" target="_blank" rel="noopener"><img src="new/icon-insta.png" alt=""><span>Instagram</span></a>
+    <a class="icon" href="https://www.andherarecs.com/shop" target="_blank" rel="noopener"><img src="new/icon-shop.png" alt=""><span>Shop</span></a>
+    <a id="eye" href="https://www.andherarecs.com" target="_blank" rel="noopener" aria-label="Andhera website"><img src="new/eye-dark.webp" alt=""><img id="pupil" src="new/eye-pupil.webp" alt=""><img src="new/eye-lines.webp" alt=""></a>
+  </nav>
 </main>
-<footer>
-  <nav><a href="https://tiktok.com/@andherarecs">TikTok</a><a href="https://youtube.com/@andherarecs">YouTube</a><a href="https://soundcloud.com/andherarecords">SoundCloud</a><a href="https://beatport.com/label/andhera-records/83111">Beatport</a><a href="mailto:info@andherarecs.com">Email</a></nav>
-  <img src="img/andhera-logo-yellow.svg" alt="Andhera Records">
+<footer id="foot">
+  <button id="start" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><img src="img/andhera-eye-black.svg" alt="">Start</button>
+  <div id="clock"></div>
 </footer>
+<div id="menu" hidden>
+  <header><img src="new/andhera-logo-black.svg" alt="Andhera Records"></header>
+  <a href="https://www.andherarecs.com" target="_blank" rel="noopener"><img src="img/andhera-eye-black.svg" alt="">Andhera website</a>
+  <a href="mailto:info@andherarecs.com"><img src="new/icon-contact.png" alt="">Email us</a>
+  <hr>
+  <nav><a href="https://www.instagram.com/andherarecs" target="_blank" rel="noopener">Instagram</a><a href="https://tiktok.com/@andherarecs" target="_blank" rel="noopener">TikTok</a><a href="https://youtube.com/@andherarecs" target="_blank" rel="noopener">YouTube</a><a href="https://soundcloud.com/andherarecords" target="_blank" rel="noopener">SoundCloud</a><a href="https://www.beatport.com/label/andhera-records/83111" target="_blank" rel="noopener">Beatport</a></nav>
+</div>
+<audio id="au" preload="none"></audio>
 <script>
-/* The cover's eye looks around: 5 drawings swapped like stop motion. 0 the real cover, 1 left, 2 right, 3 down, 4 up */
-const eye=document.getElementById('eye');
-const loop=[[0,1700],[1,1000],[0,220],[2,1100],[0,1500],[3,1700],[0,900],[4,700],[2,800]];
-const show=n=>{eye.style.backgroundPosition=n*25+'% 0'};
-const total=loop.reduce((a,b)=>a+b[1],0);
-window.eyeAt=t=>{t%=total;for(const[n,d]of loop){if(t<d)return show(n);t-=d}};
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash.includes('film')){let i=0;(function step(){const[n,d]=loop[i];show(n);i=(i+1)%loop.length;setTimeout(step,d)})()}
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* the songs play on the page itself, one after the other */
-const au=document.getElementById('au'),tr=[...document.querySelectorAll('.hear button')];let cur=null;
-const mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-const show2=()=>tr.forEach(b=>{const go=b===cur&&!au.paused;b.classList.toggle('go',go);b.setAttribute('aria-label',(go?'Pause ':'Play ')+b.dataset.t)});
-const clear=b=>{b.style.setProperty('--p','0%');b.children[1].textContent=''};
-const play=b=>{if(b!==cur){if(cur)clear(cur);cur=b;au.src=b.dataset.src;
-  if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:b.dataset.t+' (Radio Edit)',artist:'Ky William, SUE',artwork:[{src:'img/zudir.jpg'}]})}
-  au.play().catch(e=>{if(e.name!=='AbortError')b.children[1].textContent='Tap again'})};
-tr.forEach(b=>b.addEventListener('click',()=>b===cur&&!au.paused?au.pause():play(b)));
-['play','pause'].forEach(e=>au.addEventListener(e,show2));
-au.addEventListener('timeupdate',()=>{if(!cur||!au.duration)return;cur.style.setProperty('--p',au.currentTime/au.duration*100+'%');cur.children[1].textContent=mm(au.currentTime)});
-au.addEventListener('ended',()=>{const n=tr[tr.indexOf(cur)+1];if(n)return play(n);clear(cur);cur=null;show2()});
-show2();
+/* from release day on */
+if(Date.now()>=new Date('2027-01-15T00:00')){$('#when').textContent='Out now';$('#day').textContent='Andhera Records';$('#save').textContent='Stream it'}
+
+/* the Zu Dir eye in blocks: 56 across, two rows per block, 0 empty, 1 red, 2 yellow, four to a character */
+const EYE=[..."00000000000000000000009000000000000090000000000000W0000000000001W0000000000001`0000000000001`0000000000004]0000000000004T0000<00000904o0100<00000W04o0400<00000W0=o0=00W00000W0=K0X00W00000W0=K0[01`00000W0XK1[01`00000W0YK1Z04]00001W0YK3`04o00001Z1X04W0=o00001Z3X0=W0=f00001W4X0X]0Yf00001W=W=XT0YK00004W:X=Xf1\\K00004W=XXYf1\\00000:X=XX\\K4[00010UWXX\\04c00040OX\\s[==c0004KXXdXdWXX{0004KXesaYWXYx0004KXd\\tsXXo0004TX|sXXf0004U=t0d|XYK0005UXemK5|Xe00004WXdGf2|se00004WX]Go2ac00004UdTex2aeT00004X]x1X\\W0000=Yd]{1YYsT000=[[x{4Y||W000=d[p~4d|dW000=|[p~4`I\\W000X}wg~4`8bs000btbg{=W1ss000bv>g{=W0ds000b[>L{XT04s000GZ>U{XT04\\000@W>Ty[T04\\000[TGTJg[K0=X001[o>oA4aK0=Y001Xf=r0=aK0X\\001aK@r0X|00Xd004Y07|XYs00X]00Us07aXYW01Xo04P[05dXW01Xf0<>Z02\\\\]01Y00=[`02t|o04Y00=aT00swf04X00=to00eae004Z00=tK00J`00=W00>[0008o00=`00G`0000K00X]00GT00000000XT00bT00000000XT00>XW0000001YT00>UXK000004AT00>sXT000004[T00>sdW00000=aW00=X00000XsW00=sT0000X\\`00@dY|W0001XaX007YsX0004X^[005desK00=\\oX002w|W00Xdfs000{1}XK4XKa00000GXXXYwTI00000A|XX\\YT300000=|XXaYT0000007sdsXs|r0000004wetvr0000004pw}d4{0000004owY\\]1W0000004]YX\\K1W0000004TXdtK1T0000001T=KXT1T0000001T=K=T0K0000001T=K=T000000001T=K4T0000000000=K4T0000000000=K4T0000000000=K4T0000000000=K1T00000000004K1T0000000000401T0000000000101T0000000000001T0000000000000K0000000000000000000"].flatMap(c=>[...(c.charCodeAt()-48).toString(3).padStart(4,'0')]),FADE=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+function draw(){
+  const c=$('.cover canvas'),w=c.parentElement.clientWidth,h=c.parentElement.clientHeight,d=Math.min(devicePixelRatio||1,3),W=56,H=EYE.length/W/2;
+  const P=Math.max(2,Math.round(w*d/67)),gap=Math.max(1,Math.round(P*.2));
+  c.width=Math.round(w*d);c.height=Math.round(h*d);
+  let x=c.getContext('2d');const l=Math.round((c.width-W*P)/2),t=Math.round((c.height-H*P)/2);
+  for(let i=0;i<W;i++)for(let j=0;j<H;j++){const k=EYE[(j*2+1)*W+i];if(!k||k==='0')continue;x.fillStyle=k==='2'?'#ffee1f':'#d4545f';x.fillRect(l+i*P,t+j*P,P-gap,P-gap)}
+  /* title bars break up into the window's color */
+  for(const win of $$('.win')){
+    const bar=$('.bar',win),v=$('canvas',bar),w=Math.ceil(bar.clientWidth/2),h=Math.ceil(bar.clientHeight/2),r=document.createRange();
+    r.selectNodeContents($('span',bar));
+    const from=Math.max(.42,(r.getBoundingClientRect().right-bar.getBoundingClientRect().left+8)/bar.clientWidth),wide=Math.min(.5,Math.max(.12,.92-from));
+    v.width=w;v.height=h;v.style.width=w*2+'px';v.style.height=h*2+'px';x=v.getContext('2d');x.fillStyle=win.dataset.color;
+    for(let b=0;b<h;b++)for(let a=0;a<w;a++)if((a/w-from)/wide>(FADE[b%4*4+a%4]+.5)/16)x.fillRect(a,b,1,1)
+  }
+}
+new ResizeObserver(draw).observe($('.cover'));document.fonts?.ready.then(draw);
+
+/* the songs, one after the other */
+const au=$('#au'),rows=$$('.tr');let cur=null,held=false;
+const mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),btn=r=>$('.tp',r);
+const show=()=>rows.forEach(r=>{const b=btn(r),live=r===cur&&!au.paused;r.classList.toggle('on',r===cur);b.classList.toggle('live',live);b.setAttribute('aria-label',(live?'Pause ':'Play ')+b.dataset.t)});
+const clear=r=>{const s=$('.seek',r);s.value=0;s.style.setProperty('--at','0%');$('.time',r).textContent=btn(r).dataset.len};
+function play(r){
+  const b=btn(r);
+  if(r!==cur){if(cur)clear(cur);cur=r;au.src=b.dataset.src;
+    if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:b.dataset.t+' (Radio Edit)',artist:'Ky William, SUE',artwork:[{src:'img/zudir.jpg'}]})}
+  au.play().catch(e=>{if(e.name!=='AbortError')$('.time',r).textContent='Tap again'});show()
+}
+rows.forEach(r=>{
+  btn(r).addEventListener('click',()=>r===cur&&!au.paused?au.pause():play(r));
+  const s=$('.seek',r);
+  s.addEventListener('input',()=>{held=true;s.style.setProperty('--at',s.value/10+'%');if(au.duration)$('.time',r).textContent=mm(s.value/1000*au.duration)});
+  s.addEventListener('change',()=>{held=false;if(au.duration)au.currentTime=s.value/1000*au.duration});
+});
+['play','pause'].forEach(e=>au.addEventListener(e,show));
+au.addEventListener('timeupdate',()=>{if(!cur||!au.duration||held)return;const s=$('.seek',cur),p=au.currentTime/au.duration;s.value=p*1000;s.style.setProperty('--at',p*100+'%');$('.time',cur).textContent=mm(au.currentTime)});
+au.addEventListener('ended',()=>{const n=rows[rows.indexOf(cur)+1];if(n)return play(n);clear(cur);cur=null;show()});
+show();
+
+/* Start menu */
+const menu=$('#menu'),start=$('#start'),flip=on=>{menu.hidden=!on;start.setAttribute('aria-expanded',on)};
+start.addEventListener('click',e=>{e.stopPropagation();flip(menu.hidden)});
+document.addEventListener('click',e=>{if(!menu.hidden&&(!menu.contains(e.target)||e.target.closest('a')))flip(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){flip(false);start.focus()}});
+
+/* the clock, with the visitor's own city */
+const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'',city=zone.includes('/')&&!zone.startsWith('Etc')?zone.split('/').pop().replace(/_/g,' '):'';
+const tick=()=>{$('#clock').innerHTML=(city?'<b>'+city+'</b>':'')+new Intl.DateTimeFormat([],{hour:'numeric',minute:'2-digit'}).format(new Date())};
+tick();setInterval(tick,15000);
+
+/* the eye looks around, and at your finger */
+const pupil=$('#pupil'),look=(x,y)=>{pupil.style.transform=`translate(${x}%,${y}%)`};
+if(!still){
+  const around=[[-7,1],[0,0],[6,2],[-4,-3],[0,3],[-3.7,-1.8]];let i=0,until=0;
+  setInterval(()=>{if(Date.now()>until&&!document.hidden)look(...around[i++%around.length])},1700);
+  addEventListener('pointerdown',e=>{const r=$('#eye').getBoundingClientRect(),dx=e.clientX-r.x-r.width/2,dy=e.clientY-r.y-r.height/2,f=Math.hypot(dx,dy)||1;look(dx/f*7.5,dy/f*5.5);until=Date.now()+2500},{passive:true});
+}
+
+/* the heavy parts wait until the page is up: the Snowday film, then the moving background */
+addEventListener('load',()=>{
+  if(still||navigator.connection?.saveData)return;
+  const v=$('#snow video');v.src='img/snowday.mp4';v.play().catch(()=>{});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)v.play().catch(()=>{})});
+  setTimeout(()=>{const s=document.createElement('script');s.src='new/unicorn-studio.js';s.onload=async()=>{try{
+    const h=document.createElement('script');h.type='application/json';h.id='data-bg';h.textContent=await(await fetch('new/scene-home.json')).text();document.body.append(h);
+    await UnicornStudio.addScene({element:$('#bg'),filePath:'data-bg',fps:30,scale:1,dpi:1.5,lazyLoad:false,production:false});$('#bg').classList.add('live')}catch(e){console.warn(e)}};document.body.append(s)},900);
+});
 </script>
 </body>
 </html>
